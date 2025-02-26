@@ -1,8 +1,7 @@
 package com.example.MD;
 
-import androidx.appcompat.app.AlertDialog;
-import androidx.multidex.MultiDex;
-import androidx.multidex.MultiDexApplication;
+import static com.example.MD.Menu.hasordecode;
+import static com.example.MD.Menu.hasordecodeliststock;
 
 import android.app.Dialog;
 import android.app.ProgressDialog;
@@ -32,26 +31,36 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-//import com.macroyau.blue2serial.BluetoothDeviceListDialog;
-//import com.macroyau.blue2serial.BluetoothSerial;
-//import com.macroyau.blue2serial.BluetoothSerialListener;
+import com.android.volley.DefaultRetryPolicy;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.UnsupportedEncodingException;
 import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.text.BreakIterator;
-import java.util.concurrent.Executor;
+import java.util.Iterator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import static com.example.MD.Menu.hasordecodeliststock;
+import javax.net.ssl.HttpsURLConnection;
 
 import pl.droidsonroids.gif.GifImageView;
-//import static com.example.MD.MainActivity.bluetoothSerialmain;
-import static com.example.MD.Menu.hasordecode;
 
 public class  TerminalActivity extends AppCompatActivity {
     TextView display;
@@ -86,11 +95,7 @@ public class  TerminalActivity extends AppCompatActivity {
     Context context;
     String Modelno, ModelName;
     Animation blink;
-    private HandleServer handleServer;
-    private TextView countdownTimer;
-    //private WheelView wheel;  // Assuming you have a WheelView for your wheel
-    private static final long COUNTDOWN_TIME = 60000; // 1 minute (60000ms)
-    private static final long COUNTDOWN_INTERVAL = 1000; // 1 second interval
+    private String dish1name,dish2name,dish3name,dish4name,dish5name,dish6name,dish7name,dish8name,dish9name,dish10name;
 
 
     @Override
@@ -103,7 +108,6 @@ public class  TerminalActivity extends AppCompatActivity {
         context = this;
         this.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
 
-
         // Find UI views and set listeners
         plswait = findViewById(R.id.pleasewait);
         svTerminal = (ScrollView) findViewById(R.id.terminal);
@@ -115,7 +119,9 @@ public class  TerminalActivity extends AppCompatActivity {
         blink = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.anim_blink);
         SharedPreferences sharedPreferences = getSharedPreferences("p006", MODE_PRIVATE);
 
-        updatestock();
+
+
+        // updatestock();
 
         try {
             pleasewaitaudio = new MediaPlayer();
@@ -125,7 +131,7 @@ public class  TerminalActivity extends AppCompatActivity {
             pleasewaitaudio.start();
         } catch (Exception e) {
         }
-        updatestock();
+
 
         String bitdata = hasordecode.get("D");
         if (bitdata != null) {
@@ -144,6 +150,66 @@ public class  TerminalActivity extends AppCompatActivity {
         checkReceivedData();
 
     }
+    public String constructApiUrl(JSONObject menuDetailsJson, String totalAmount) throws JSONException, UnsupportedEncodingException {
+        String baseUrl = "https://vmm.vendibite.com/machinetoserver.php?action=place_order";
+
+        // Fetch machine ID dynamically from SharedPreferences
+        SharedPreferences sharedPreferences = getSharedPreferences("p006", MODE_PRIVATE);
+        String machineId = sharedPreferences.getString("machineId", "defaultMachineId");
+
+        // Build the order_details string with proper encoding
+        StringBuilder orderDetailsBuilder = new StringBuilder();
+        Iterator<String> keys = menuDetailsJson.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            JSONObject dish = menuDetailsJson.getJSONObject(key);
+
+            String name = URLEncoder.encode(dish.getString("name"), "UTF-8");
+            String quantity = dish.getString("quantity");
+
+            orderDetailsBuilder.append(name).append("-").append(quantity);
+
+            if (keys.hasNext()) {
+                orderDetailsBuilder.append(",");
+            }
+        }
+
+        String constructedUrl = baseUrl + "&machine_id=" + machineId +
+                "&order_details=" + orderDetailsBuilder.toString() +
+                "&amount=" + totalAmount ;
+
+        Log.d("ConstructedURL", "Constructed URL: " + constructedUrl); // Added log statement
+        return constructedUrl;
+    }
+
+    // Function to send data to the API using the constructed URL
+    private void sendMenuDetailsToApi(String apiUrl) {
+        RequestQueue requestQueue = Volley.newRequestQueue(this);
+
+        Log.d("sendMenuDetailsToApi", "Sending request to URL: " + apiUrl); // Added log statement
+
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.GET,
+                apiUrl,
+                response -> {
+                    Log.d("ApiResponse", response);
+                    Toast.makeText(getApplicationContext(), "Order sent successfully!", Toast.LENGTH_SHORT).show();
+                },
+                error -> {
+                    Log.e("ApiError", "Error: " + error.toString());
+                    Toast.makeText(getApplicationContext(), "Error sending data to API", Toast.LENGTH_SHORT).show();
+                }
+        );
+
+        // Set retry policy with increased timeout
+        stringRequest.setRetryPolicy(new DefaultRetryPolicy(
+                20000, // 20 seconds timeout
+                3, // Retry up to 3 times
+                2.0f // Increase the backoff multiplier
+        ));
+
+        requestQueue.add(stringRequest);
+    }
 
     @Override
     public void onBackPressed() {
@@ -153,7 +219,7 @@ public class  TerminalActivity extends AppCompatActivity {
         // Create an AlertDialog
         new AlertDialog.Builder(this)
                 .setTitle("Exit Application")
-                .setMessage("Are you sure you want to exit the application?")
+                .setMessage("Are you sure you want to exit the application")
                 .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
@@ -225,12 +291,62 @@ public class  TerminalActivity extends AppCompatActivity {
                                     cnt4++;
                                     if (cnt4 == 1) {
                                         String bitdata = hasordecode.get("D");
+                                        saveOrderToApi(bitdata);
                                         Log.e("Code", bitdata);
                                         // if UsbService was correctly binded, Send data
                                         //                                        sendCommandToServer.write(bitdata.getBytes());
                                         BreakIterator display = null;
                                         display.setText("");
                                     }
+                                }
+
+                                public void saveOrderToApi(String bitdata) {
+                                    ExecutorService executorService = Executors.newSingleThreadExecutor();
+
+                                    executorService.execute(() -> {
+                                        try {
+                                            // Replace with your API endpoint
+                                            URL url = new URL("https://vmm.vendibite.com/machinetoserver.php?action=place_odermachine_id=SVM-001&order_details=coffee-1,burger-2&amount=80");
+                                            Log.d("saveOrderToApi", "Connecting to URL: " + url.toString());
+
+                                            HttpURLConnection urlConnection = (HttpURLConnection) url.openConnection();
+                                            urlConnection.setRequestMethod("POST");
+                                            urlConnection.setRequestProperty("Content-Type", "application/json; utf-8");
+                                            urlConnection.setDoOutput(true);
+
+                                            // Prepare JSON data
+                                            JSONObject jsonObject = new JSONObject();
+                                            jsonObject.put("data", bitdata); // Send the bitdata under a key named "data"
+                                            String jsonData = jsonObject.toString();
+
+                                            // Write JSON data to the output stream
+                                            try (OutputStream outputStream = urlConnection.getOutputStream()) {
+                                                byte[] input = jsonData.getBytes("utf-8");
+                                                outputStream.write(input, 0, input.length);
+                                            }
+
+                                            int responseCode = urlConnection.getResponseCode();
+                                            Log.d("saveOrderToApi", "Response Code: " + responseCode);
+
+                                            if (responseCode == HttpURLConnection.HTTP_OK) {
+                                                InputStream inputStream = urlConnection.getInputStream();
+                                                BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
+                                                StringBuilder response = new StringBuilder();
+                                                String line;
+                                                while ((line = reader.readLine()) != null) {
+                                                    response.append(line);
+                                                }
+
+                                                Log.d("saveOrderToApi", "Server Response: " + response.toString());
+                                            } else {
+                                                Log.e("saveOrderToApi", "Failed to save order. Response Code: " + responseCode);
+                                            }
+
+                                            urlConnection.disconnect();
+                                        } catch (IOException | JSONException e) {
+                                            Log.e("saveOrderToApi", "Error: " + e.getMessage());
+                                        }
+                                    });
                                 }
 
                             }, 5000);
@@ -241,6 +357,7 @@ public class  TerminalActivity extends AppCompatActivity {
                     }
                     if (receivedBitData.equals("B6")) {
                         try {
+                            orderlist.dismiss();
                             dialogsuccs.dismiss();
                             dialogsuccs6.dismiss();
                             dialogsuccs3.dismiss();
@@ -253,7 +370,7 @@ public class  TerminalActivity extends AppCompatActivity {
                         //showDialogProductYellow2();
                         cnt++;
                         if (cnt == 1) {
-    //                        display.setText("");
+                            //                        display.setText("");
 
                             try {
                                 dialogsuccs.dismiss();
@@ -273,7 +390,7 @@ public class  TerminalActivity extends AppCompatActivity {
 
                         showDialogProductYellow6();
                         try {
-    //                        dialogsuccs3.dismiss();
+                            //                        dialogsuccs3.dismiss();
                             Log.d("in the try of B3"," I am in try of B3 line 243");
                         } catch (Exception e) {
                             Log.d("error in B3",e.toString());
@@ -281,7 +398,8 @@ public class  TerminalActivity extends AppCompatActivity {
                     }
                     if (receivedBitData.equals("B5")) {
                         try {
-    //                        dialogsuccs1.dismiss();
+                            orderlist.dismiss();
+                            //                        dialogsuccs1.dismiss();
                             Log.d("in the try of B3"," I am in try of B3 line 243");
 
                         } catch (Exception e) {
@@ -337,14 +455,47 @@ public class  TerminalActivity extends AppCompatActivity {
                             Log.d("error in B kaypan",e.toString());
 
                         }
-                    } else if (receivedBitData.equals("B10")) {
+                    }else if (receivedBitData.equals("B10")) {
 
                         Log.d("in B10","we are in B10");
                         try {
                             cnt2++;
                             if (cnt2 == 1) {
                                 try {
+                                    updateStock();
+                                    orderlist.dismiss();
                                     thankyouaudio();
+                                    // Assuming menuDetailsString and totalAmount are available from the intent or somewhere
+                                    String menuDetailsString = getIntent().getStringExtra("menuDetails");
+                                    String totalAmount = getIntent().getStringExtra("totalAmount");
+
+                                    if (totalAmount == null || totalAmount.isEmpty()) {
+                                        Log.e("Error", "Total amount is null or empty");
+                                        totalAmount = "0"; // Provide a default value if needed
+                                    }
+
+                                    // Check if menuDetailsString is not null
+                                    if (menuDetailsString != null) {
+                                        try {
+                                            // Convert the JSON string to a JSONObject
+                                            JSONObject menuDetailsJson = new JSONObject(menuDetailsString);
+
+                                            // Log the details for debugging
+                                            Log.d("ReceivedMenuDetails", menuDetailsJson.toString());
+
+                                            // Dynamically construct the URL
+                                            String apiUrl = constructApiUrl(menuDetailsJson, totalAmount);
+
+                                            // Log the constructed API URL
+                                            Log.d("ConstructedApiUrl", apiUrl);
+
+                                            // Send the API request
+                                            sendMenuDetailsToApi(apiUrl);
+
+                                        } catch (JSONException e) {
+                                            e.printStackTrace();
+                                        }
+                                    }
                                 } catch (Exception e) {
                                     Log.d("error in B10",e.toString());
                                 }
@@ -356,13 +507,16 @@ public class  TerminalActivity extends AppCompatActivity {
                         }
                         return;
                     }
+
+
+
                     if (receivedBitData.equals("B12")) {
                         try {
 
                             //dialogsuccs33.dismiss();
                             firstordercomplted();
-    //                        dialogsuccs1.dismiss();
-    //                        dialogsuccs.dismiss();
+                            //                        dialogsuccs1.dismiss();
+                            //                        dialogsuccs.dismiss();
                         } catch (Exception e) {
                             Log.d("error in B12",e.toString());
 
@@ -379,19 +533,53 @@ public class  TerminalActivity extends AppCompatActivity {
                 }, 1000);
                 temp[0] = receivedBitData;
             }
-        private void firstordercomplted() {
-            Log.d("in somewhere", "I am in the firstordercompleted function");
+            private void firstordercomplted() {
 
-            try {
-                dishreadyaudio = new MediaPlayer();
-                dishreadyaudio = MediaPlayer.create(getApplicationContext(), R.raw.dishisready);
-                dishreadyaudio.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                dishreadyaudio.setLooping(false);
-                dishreadyaudio.start();
-                // Pause the current thread for 4 seconds
-                Thread.sleep(4000);
 
-                dishreadyaudio.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                Log.d("in somewhere", "I am in the firstordercompleted function");
+                try {
+                    Log.d("Debug", "Initializing orderlist dialog.");
+
+                    runOnUiThread(() -> {
+                        orderlist = new Dialog(context);
+                        orderlist.requestWindowFeature(Window.FEATURE_NO_TITLE);
+                        orderlist.setContentView(R.layout.ordernamelist);
+                        orderlist.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+                        orderlist.setCancelable(true);
+
+                        WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
+                        lp.copyFrom(orderlist.getWindow().getAttributes());
+                        lp.width = WindowManager.LayoutParams.WRAP_CONTENT;
+                        lp.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                        orderlist.getWindow().setAttributes(lp);
+
+                        TextView textView = orderlist.findViewById(R.id.orderlist);
+                        if (textView != null) {
+                            textView.setText("Order Completed ");
+                        } else {
+                            Log.d("Debug", "TextView orderlist is null.");
+                        }
+
+                        orderlist.show();
+
+                        Log.d("Debug", "Dialog displayed successfully.");
+                    });
+                } catch (Exception e) {
+                    Log.d("Debug", "Error displaying dialog: " + e.toString());
+                }
+                try {
+
+
+                    dishreadyaudio = new MediaPlayer();
+                    dishreadyaudio = MediaPlayer.create(getApplicationContext(), R.raw.orderready);
+                    dishreadyaudio.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                    dishreadyaudio.setLooping(false);
+                    dishreadyaudio.start();
+
+                    // Pause the current thread for 2 seconds
+                    Thread.sleep(4000);
+
+                    dishreadyaudio.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                         @Override
                         public void onCompletion(MediaPlayer mp) {
                             if (mp != null) {
@@ -447,7 +635,7 @@ public class  TerminalActivity extends AppCompatActivity {
                             }
                         });
                     } else {
-                        // No audio is playing, so play thankyou audio immediately
+                        // No audio is playing, so play thankyou audio immediately  
                         try {
                             thankyouaudio = new MediaPlayer();
                             thankyouaudio = MediaPlayer.create(getApplicationContext(), R.raw.thankyouvisitagain);
@@ -715,75 +903,199 @@ public class  TerminalActivity extends AppCompatActivity {
         super.onPause();
     }
 
-    private void updatestock() {
+    private void updateStock() {
+        Log.d("check", "Inside updateStock");
+
         try {
-
-            int total1 = 0, total2 = 0, total3 = 0, total4 = 0, total5 = 0, total6 = 0;
             SharedPreferences sharedPreferences = getSharedPreferences("jc", MODE_PRIVATE);
-
-            int dishstock1 = Integer.parseInt(sharedPreferences.getString("stock1", ""));
-            int dishstock2 = Integer.parseInt(sharedPreferences.getString("stock2", ""));
-            int dishstock3 = Integer.parseInt(sharedPreferences.getString("stock3", ""));
-            int dishstock4 = Integer.parseInt(sharedPreferences.getString("stock4", ""));
-            int dishstock5 = Integer.parseInt(sharedPreferences.getString("stock5", ""));
-
-
             SharedPreferences.Editor editor = sharedPreferences.edit();
 
-            Integer val1 = 0;
-            Integer val2 = 0;
-            Integer val3 = 0;
-            Integer val4 = 0;
-            Integer val5 = 0;
+            int[] dishStock = new int[10];
+            Integer[] val = new Integer[10];
+            boolean stockUpdated = false;
 
-            val1 = hasordecodeliststock.get("1");
-            val2 = hasordecodeliststock.get("2");
-            val3 = hasordecodeliststock.get("3");
-            val4 = hasordecodeliststock.get("4");
-            val5 = hasordecodeliststock.get("5");
+            for (int i = 0; i < 10; i++) {
+                String stockKey = "stock" + (i + 1);
+                String stockValue = sharedPreferences.getString(stockKey, "0");
 
-            if (val1 != null) {
-                if (val1 > 0) {
-                    total1 = dishstock1 - val1;
-                    String st1 = String.valueOf(total1);
-                    editor.putString("stock1", st1);
+                try {
+                    dishStock[i] = Integer.parseInt(stockValue);
+                } catch (NumberFormatException e) {
+                    Log.e("check", "Invalid stock value for " + stockKey + ", defaulting to 0");
+                    dishStock[i] = 0;
                 }
-            }
-            if (val2 != null) {
-                if (val2 > 0) {
-                    total2 = dishstock2 - val2;
-                    String st2 = String.valueOf(total2);
-                    editor.putString("stock2", st2);
-                }
-            }
-            if (val3 != null) {
-                if (val3 > 0) {
-                    total3 = dishstock3 - val3;
-                    String st3 = String.valueOf(total3);
-                    editor.putString("stock3", st3);
-                }
-            }
-            if (val4 != null) {
-                if (val4 > 0) {
-                    total4 = dishstock4 - val4;
-                    String st4 = String.valueOf(total4);
-                    editor.putString("stock4", st4);
-                }
-            }
-            if (val5 != null) {
-                if (val5 > 0) {
-                    total5 = dishstock5 - val5;
-                    String st5 = String.valueOf(total5);
-                    editor.putString("stock5", st5);
+
+                val[i] = hasordecodeliststock.get(String.valueOf(i + 1));
+                if (val[i] == null) val[i] = 0;  // Default to 0 if null
+
+                if (val[i] > 0 && dishStock[i] >= val[i]) {
+                    dishStock[i] -= val[i];
+                    editor.putString(stockKey, String.valueOf(dishStock[i]));
+                    stockUpdated = true;
+                    Log.d("check", stockKey + " updated to " + dishStock[i]);
+                } else if (val[i] > 0) {
+                    Log.e("check", "Insufficient stock for " + stockKey);
                 }
             }
 
-            editor.apply();
+            if (stockUpdated) {
+                editor.apply();
+                sendStockDataToServer();
+                Log.d("check", "Stock successfully updated and sent to server.");
+            } else {
+                Log.d("check", "No stock was updated.");
+            }
 
         } catch (Exception e) {
-
+            Log.e("check", "Error updating stock: " + e.toString());
         }
     }
+
+    private final ExecutorService stockexecutorService = Executors.newSingleThreadExecutor();
+
+    // Method to send data to the API with only enabled dishes
+    private void sendStockDataToServer() {
+        Log.d("cehck","inside the send stock data to server");
+        SharedPreferences sharedPreferencesforstock = getSharedPreferences("jc", MODE_PRIVATE);
+        SharedPreferences sharedPreferencesforname = getSharedPreferences("p006", MODE_PRIVATE);
+        SharedPreferences sharedPreferencesforstatus = getSharedPreferences("p006", MODE_PRIVATE); // Change here
+
+        // Arrays to hold dish stock, dish names, and dish statuses
+        String[] dishStockArray = new String[10];
+        String[] dishnameArray = new String[10];
+        String[] dishStatusArray = new String[10];
+
+        // StringBuilder to construct the final formatted string
+        StringBuilder result = new StringBuilder();
+
+        // Fetch stock, names, and status from SharedPreferences
+        for (int i = 0; i < 10; i++) {
+            String stockKey = "stock" + (i + 1);
+            String nameKey = "dish" + (i + 1);
+            String statusKey = "dishstatus" + (i + 1); // Get status from "p006" (dishstatus1, dishstatus2, ...)
+
+            dishStockArray[i] = sharedPreferencesforstock.getString(stockKey, "0");
+            dishnameArray[i] = sharedPreferencesforname.getString(nameKey, "0");
+            dishStatusArray[i] = sharedPreferencesforstatus.getString(statusKey, "disable"); // Default to "disable"
+
+            // Log the retrieved values for debugging
+            Log.d("Dish Data", "Dish " + (i + 1) + ": Stock=" + dishStockArray[i] + ", Name=" + dishnameArray[i] + ", Status=" + dishStatusArray[i]);
+        }
+
+        // Build JSON structure for quantities first
+        result.append("[{");
+        for (int i = 0; i < 10; i++) {
+            if (dishStatusArray[i].equals("enable")) {  // Send only if the dish is enabled
+                result.append("\"quantity").append(i + 1).append("\":").append(dishStockArray[i]);
+                result.append(",");
+            }
+        }
+
+        // Remove last comma if needed
+        if (result.charAt(result.length() - 1) == ',') {
+            result.deleteCharAt(result.length() - 1);
+        }
+
+        result.append(",");
+
+        // Build JSON structure for names
+        for (int i = 0; i < 10; i++) {
+            if (dishStatusArray[i].equals("enable")) {
+                result.append("\"name").append(i + 1).append("\":\"").append(dishnameArray[i]).append("\"");
+                if (i < 9) {
+                    result.append(",");
+                }
+            }
+        }
+
+        // Remove last comma if needed
+        if (result.charAt(result.length() - 1) == ',') {
+            result.deleteCharAt(result.length() - 1);
+        }
+
+        result.append("}]");
+
+        // Log the final formatted string for debugging
+        Log.d("check", "Constructed Data: " + result.toString());
+
+        // If no enabled dishes, log and return
+        if (result.toString().equals("{}")) {
+            Log.d("check", "No enabled dishes to send.");
+            return;
+        }
+
+        // Execute the task to send the stock data to the server
+        stockexecutorService.execute(() -> {
+            String stockresult;
+
+            try {
+                // URL encode the data
+                String encodedData = URLEncoder.encode(result.toString(), "UTF-8");
+
+                // Construct the API URL
+                String urlString = "" +
+                        "" + encodedData;
+                Log.d("Constructed URL", "Sending to server: " + urlString);
+
+                // Send the data using GET request
+                URL stockurl = new URL(urlString);
+                HttpsURLConnection urlConnection = (HttpsURLConnection) stockurl.openConnection();
+                urlConnection.setRequestMethod("GET");
+
+                // Check the response code
+                int responseCode = urlConnection.getResponseCode();
+                if (responseCode == HttpsURLConnection.HTTP_OK) {
+                    try (BufferedReader in = new BufferedReader(new InputStreamReader(urlConnection.getInputStream()))) {
+                        StringBuilder response = new StringBuilder();
+                        String inputLine;
+                        while ((inputLine = in.readLine()) != null) {
+                            response.append(inputLine);
+                        }
+                        stockresult = response.toString();
+                    }
+                } else {
+                    stockresult = "Error: " + responseCode;
+                }
+            } catch (Exception e) {
+                Log.e("Stock Error", "Error sending stock data: " + e.getMessage());
+                stockresult = "Error sending stock";
+            }
+
+            final String finalResult = stockresult;
+            runOnUiThread(() -> {
+                // Log the server response (or update UI based on response)
+                Log.d("Server response: ", finalResult);
+            });
+        });
+    }
+
+    // Example code to set data (dish names, stock values, and statuses)
+    private void setDishData() {
+        SharedPreferences sharedPreferences = getSharedPreferences("p006", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+
+        // Example: Set dish names
+        editor.putString("dish1", "Dish 1 Name");
+        editor.putString("dish2", "Dish 2 Name");
+        editor.putString("dish3", "Dish 3 Name");
+
+        // Set dish statuses (enable/disable)
+        editor.putString("status1", "enable");
+        editor.putString("status2", "disable");
+        editor.putString("status3", "enable");
+
+        // Example: Set stock values (dish quantities)
+        SharedPreferences stockPreferences = getSharedPreferences("jc", MODE_PRIVATE);
+        SharedPreferences.Editor stockEditor = stockPreferences.edit();
+        stockEditor.putString("stock1", "10");
+        stockEditor.putString("stock2", "20");
+        stockEditor.putString("stock3", "15");
+        stockEditor.apply();
+
+        // Save changes to SharedPreferences
+        editor.apply();
+    }
+
 
     private void Errorfound() {
         final Dialog dialog = new Dialog(this);
@@ -855,24 +1167,6 @@ public class  TerminalActivity extends AppCompatActivity {
 
 
         dialogpleasewait.show();
-    }
-
-    private void orderlist() {
-        orderlist = new Dialog(this);
-        orderlist.requestWindowFeature(Window.FEATURE_NO_TITLE); // before
-        orderlist.setContentView(R.layout.ordernamelist);
-        orderlist.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        orderlist.setCancelable(true);
-
-        WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
-        lp.copyFrom(orderlist.getWindow().getAttributes());
-        lp.width = WindowManager.LayoutParams.WRAP_CONTENT;
-        lp.height = WindowManager.LayoutParams.WRAP_CONTENT;
-
-        TextView textView = orderlist.findViewById(R.id.orderlist);
-        textView.setText("Dish " + cnt + " Completed ");
-
-        orderlist.show();
     }
 
     private void stockover() {
@@ -997,13 +1291,8 @@ public class  TerminalActivity extends AppCompatActivity {
         executorService.execute(() -> {
             String result;
             try {
-                // Initialize HandleServer with context
-                handleServer = new HandleServer(this);
-                String serverip = handleServer.getmyip();
-                Log.d("bits",command.toString());
-                Log.d("ipseverlsdj","this is server ip:"+serverip);
                 // Construct the URL for sending the command
-                String urlString = "http://" + "192.168.1.18" + ":" + 5000 + "/sendbits?bits=" + new String(command);
+                String urlString = "http://" + "10.42.0.1" + ":" + 5000 + "/sendbits?bits=" + new String(command);
                 URL url = new URL(urlString);
                 HttpURLConnection urlConnection = (HttpURLConnection) url.openConnection();
                 urlConnection.setRequestMethod("GET");
@@ -1032,7 +1321,6 @@ public class  TerminalActivity extends AppCompatActivity {
             });
         });
     }
-//    -------------------
 
     public interface CommandCallback {
         void onResult(String result);
@@ -1043,13 +1331,8 @@ public class  TerminalActivity extends AppCompatActivity {
             executorService.execute(() -> {
                 String result;
                 try {
-                    // Initialize HandleServer with context
-                    // Pass context to HandleServer
-                    handleServer = new HandleServer(this);
-                    String serverip = handleServer.getmyip();
-                    Log.d("Server IP", "Server IP is: " + serverip);
                     // Construct the URL for sending the command
-                    String urlString = "http://" + "192.168.1.18" + ":" + 5000 + "/getbits";
+                    String urlString = "http://" + "10.42.0.1" + ":" + 5000 + "/getbits";
                     URL url = new URL(urlString);
                     HttpURLConnection urlConnection = (HttpURLConnection) url.openConnection();
                     urlConnection.setRequestMethod("GET");
@@ -1089,5 +1372,3 @@ public class  TerminalActivity extends AppCompatActivity {
         }
     }
 }
-
-

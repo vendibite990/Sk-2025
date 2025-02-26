@@ -4,19 +4,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/bgmenu"
+    android:background="@drawable/greensvm"
     android:padding="10dp"
     tools:context=".Admin">
 
 
     <ImageView
         android:id="@+id/imageView3"
-        android:layout_width="254dp"
+        android:layout_width="200dp"
         android:layout_height="131dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentRight="true"
         android:layout_marginTop="-23dp"
-        android:layout_marginRight="-55dp"
+        android:layout_marginRight="-0dp"
         app:srcCompat="@drawable/mglogo" />
 
     <Button
@@ -29,6 +29,19 @@
         android:backgroundTint="#FFEB3B"
         android:gravity="center"
         android:text="PAYMENT MODE"
+        android:textColor="@color/black"
+        android:textSize="25dp"
+        />
+    <Button
+        android:id="@+id/set"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_marginLeft="215dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/rectangle"
+        android:backgroundTint="#FFEB3B"
+        android:gravity="center"
+        android:text="setup"
         android:textColor="@color/black"
         android:textSize="25dp"
         />
@@ -71,7 +84,7 @@
         android:text="SET UP YOUR MACHINE"
         android:textColor="@color/black"
 
-        android:textSize="35sp" />
+        android:textSize="33sp" />
 
     <LinearLayout
         android:id="@+id/menu_mainlinear"
@@ -85,7 +98,7 @@
         <LinearLayout
             android:id="@+id/menu_linear1"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="30dp"
             android:orientation="horizontal"
             android:visibility="gone">
 
@@ -144,7 +157,7 @@
         <LinearLayout
             android:id="@+id/menu_linear2"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="50dp"
             android:layout_marginTop="18dp"
             android:orientation="horizontal">
 
@@ -202,8 +215,8 @@
         <LinearLayout
             android:id="@+id/menu_linear15"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="40dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
             android:orientation="horizontal">
 
             <TextView
@@ -261,40 +274,54 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/menu_mainlinear"
-        android:layout_marginTop="40dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
         android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="420dp"
+        android:layout_marginRight="420dp"
         android:padding="5dp"
         android:text="SET PRODUCT DETAILS"
         android:textColor="@color/black"
-        android:textSize="40sp" />
+        android:textSize="30sp" />
 
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="300dp"
+        android:layout_below="@id/dish"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        android:scrollbars="vertical"
+        android:scrollbarStyle="insideInset"
+        android:scrollbarFadeDuration="8000000"
+        android:visibility="visible"
+        android:scrollbarThumbVertical="@drawable/scrollbarthumb"
+        android:scrollbarTrackVertical="@drawable/track">
     <LinearLayout
         android:id="@+id/mainlinear2"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="300dp"
         android:layout_below="@id/dish"
-        android:layout_marginTop="10dp"
         android:layout_centerHorizontal="true"
         android:orientation="vertical">
 
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="54dp"
-            android:layout_marginTop="20dp"
+            android:layout_height="40dp"
             android:orientation="horizontal">
 
-
             <TextView
-                android:id="@+id/optn3_status"
+                android:id="@+id/optn1_status"
                 android:layout_width="wrap_content"
-                android:layout_height="500dp"
+                android:layout_height="wrap_content"
                 android:visibility="gone" />
 
             <TextView
-                android:id="@+id/sr3"
+                android:id="@+id/sr1"
                 android:layout_width="100dp"
-                android:layout_height="100dp"
+                android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:background="@drawable/edittext"
                 android:fontFamily="@font/cantora_one"
@@ -305,8 +332,175 @@
                 android:textStyle="bold" />
 
             <EditText
+                android:id="@+id/admin_optn1_name"
+                android:layout_width="500dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+
+            <EditText
+                android:id="@+id/admin_optn1_rate"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:hint="Price"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColorHint="@color/Gray"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/dish1_enable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="30dp"
+                android:background="@color/SlateGray"
+                android:text="Enable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+            <Button
+                android:id="@+id/dish1_disable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/SlateGray"
+                android:text="Disable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/optn2_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/sr2"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:text="2"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/admin_optn2_name"
+                android:layout_width="500dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+
+            <EditText
+                android:id="@+id/admin_optn2_rate"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:hint="Price"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColorHint="@color/Gray"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/dish2_enable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="30dp"
+                android:background="@color/SlateGray"
+                android:text="Enable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+            <Button
+                android:id="@+id/dish2_disable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/SlateGray"
+                android:text="Disable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+
+            <TextView
+                android:id="@+id/optn3_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/sr3"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:text="3"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <EditText
                 android:id="@+id/admin_optn3_name"
-                android:layout_width="400dp"
+                android:layout_width="500dp"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:layout_marginLeft="20dp"
@@ -330,23 +524,6 @@
                 android:fontFamily="@font/cantora_one"
                 android:gravity="center"
                 android:hint="Price"
-                android:inputType="number"
-                android:singleLine="true"
-                android:textColorHint="@color/Gray"
-                android:textColor="@color/black"
-                android:textSize="30dp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/admin_optn3quant"
-                android:layout_width="220dp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/edittext"
-                android:fontFamily="@font/cantora_one"
-                android:gravity="center"
-                android:hint="Quantity"
                 android:inputType="number"
                 android:singleLine="true"
                 android:textColorHint="@color/Gray"
@@ -381,8 +558,8 @@
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="54dp"
-            android:layout_marginTop="20dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
             android:orientation="horizontal">
 
 
@@ -400,14 +577,14 @@
                 android:background="@drawable/edittext"
                 android:fontFamily="@font/cantora_one"
                 android:gravity="center"
-                android:text="2"
+                android:text="4"
                 android:textColor="@color/black"
                 android:textSize="30dp"
                 android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/admin_optn4_name"
-                android:layout_width="400dp"
+                android:layout_width="500dp"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:layout_marginLeft="20dp"
@@ -431,23 +608,6 @@
                 android:fontFamily="@font/cantora_one"
                 android:gravity="center"
                 android:hint="Price"
-                android:inputType="number"
-                android:singleLine="true"
-                android:textColorHint="@color/Gray"
-                android:textColor="@color/black"
-                android:textSize="30dp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/admin_optn4quant"
-                android:layout_width="220dp"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:layout_marginLeft="20dp"
-                android:background="@drawable/edittext"
-                android:fontFamily="@font/cantora_one"
-                android:gravity="center"
-                android:hint="Quantity"
                 android:inputType="number"
                 android:singleLine="true"
                 android:textColorHint="@color/Gray"
@@ -479,122 +639,534 @@
                 android:textSize="25sp" />
 
         </LinearLayout>
+
+
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="54dp"
-            android:layout_marginTop="20dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
             android:orientation="horizontal">
-        <TextView
-            android:id="@+id/optn5_status"
+
+
+            <TextView
+                android:id="@+id/optn5_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/sr5"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:text="5"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/admin_optn5_name"
+                android:layout_width="500dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+
+            <EditText
+                android:id="@+id/admin_optn5_rate"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:hint="Price"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColorHint="@color/Gray"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/dish5_enable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="30dp"
+                android:background="@color/SlateGray"
+                android:text="Enable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+            <Button
+                android:id="@+id/dish5_disable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/SlateGray"
+                android:text="Disable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+        </LinearLayout>
+        <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/sr5"
-            android:layout_width="100dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:background="@drawable/edittext"
-            android:fontFamily="@font/cantora_one"
-            android:gravity="center"
-            android:text="2"
-            android:textColor="@color/black"
-            android:textSize="30dp"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/admin_optn5_name"
-            android:layout_width="400dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginLeft="20dp"
-            android:background="@drawable/edittext"
-            android:fontFamily="@font/cantora_one"
-            android:gravity="center"
-            android:inputType="text"
-            android:singleLine="true"
-            android:textColor="@color/black"
-            android:textSize="30dp"
-            android:textStyle="bold" />
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
 
 
-        <EditText
-            android:id="@+id/admin_optn5_rate"
-            android:layout_width="100dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginLeft="20dp"
-            android:background="@drawable/edittext"
-            android:fontFamily="@font/cantora_one"
-            android:gravity="center"
-            android:hint="Price"
-            android:inputType="number"
-            android:singleLine="true"
-            android:textColorHint="@color/Gray"
-            android:textColor="@color/black"
-            android:textSize="30dp"
-            android:textStyle="bold" />
+            <TextView
+                android:id="@+id/optn6_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
 
-        <EditText
-            android:id="@+id/admin_optn5quant"
-            android:layout_width="220dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginLeft="20dp"
-            android:background="@drawable/edittext"
-            android:fontFamily="@font/cantora_one"
-            android:gravity="center"
-            android:hint="Quantity"
-            android:inputType="number"
-            android:singleLine="true"
-            android:textColorHint="@color/Gray"
-            android:textColor="@color/black"
-            android:textSize="30dp"
-            android:textStyle="bold" />
+            <TextView
+                android:id="@+id/sr6"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:text="6"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/dish5_enable"
-            android:layout_width="150dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginLeft="30dp"
-            android:background="@color/SlateGray"
-            android:text="Enable"
-            android:textColor="@color/white"
-            android:textSize="25sp" />
+            <EditText
+                android:id="@+id/admin_optn6_name"
+                android:layout_width="500dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/dish5_disable"
-            android:layout_width="150dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginStart="20dp"
-            android:layout_marginLeft="20dp"
-            android:background="@color/SlateGray"
-            android:text="Disable"
-            android:textColor="@color/white"
-            android:textSize="25sp" />
+
+            <EditText
+                android:id="@+id/admin_optn6_rate"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:hint="Price"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColorHint="@color/Gray"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/dish6_enable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="30dp"
+                android:background="@color/SlateGray"
+                android:text="Enable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+            <Button
+                android:id="@+id/dish6_disable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/SlateGray"
+                android:text="Disable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+
+            <TextView
+                android:id="@+id/optn7_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/sr7"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:text="7"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/admin_optn7_name"
+                android:layout_width="500dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+
+            <EditText
+                android:id="@+id/admin_optn7_rate"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:hint="Price"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColorHint="@color/Gray"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/dish7_enable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="30dp"
+                android:background="@color/SlateGray"
+                android:text="Enable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+            <Button
+                android:id="@+id/dish7_disable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/SlateGray"
+                android:text="Disable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+
+            <TextView
+                android:id="@+id/optn8_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/sr8"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:text="8"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/admin_optn8_name"
+                android:layout_width="500dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+
+            <EditText
+                android:id="@+id/admin_optn8_rate"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:hint="Price"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColorHint="@color/Gray"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/dish8_enable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="30dp"
+                android:background="@color/SlateGray"
+                android:text="Enable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+            <Button
+                android:id="@+id/dish8_disable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/SlateGray"
+                android:text="Disable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+
+            <TextView
+                android:id="@+id/optn9_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/sr9"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:text="9"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/admin_optn9_name"
+                android:layout_width="500dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+
+            <EditText
+                android:id="@+id/admin_optn9_rate"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:hint="Price"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColorHint="@color/Gray"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/dish9_enable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="30dp"
+                android:background="@color/SlateGray"
+                android:text="Enable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+            <Button
+                android:id="@+id/dish9_disable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/SlateGray"
+                android:text="Disable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+
+            <TextView
+                android:id="@+id/optn10_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/sr10"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:text="10"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/admin_optn10_name"
+                android:layout_width="500dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+
+            <EditText
+                android:id="@+id/admin_optn10_rate"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/cantora_one"
+                android:gravity="center"
+                android:hint="Price"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColorHint="@color/Gray"
+                android:textColor="@color/black"
+                android:textSize="30dp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/dish10_enable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginLeft="30dp"
+                android:background="@color/SlateGray"
+                android:text="Enable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+            <Button
+                android:id="@+id/dish10_disable"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginStart="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@color/SlateGray"
+                android:text="Disable"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
+
+        </LinearLayout>
+
+
 
     </LinearLayout>
+</ScrollView>
 
 
 
 
-    </LinearLayout>
 
 
     <Button
         android:id="@+id/save"
         android:layout_width="200dp"
         android:layout_height="60dp"
-        android:layout_below="@id/mainlinear2"
+
         android:layout_alignParentEnd="true"
         android:layout_alignParentRight="true"
         android:layout_gravity="center"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="530dp"
-        android:layout_marginRight="530dp"
+        android:layout_marginTop="700dp"
+        android:layout_marginEnd="550dp"
+        android:layout_marginRight="550dp"
+        android:layout_centerHorizontal="true"
         android:background="@drawable/rectangle"
         android:backgroundTint="@color/GreenYellow"
         android:fontFamily="@font/cantora_one"

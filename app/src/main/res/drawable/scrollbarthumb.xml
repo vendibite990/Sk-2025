@@ -1,0 +1,7 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <size
+        android:height="300dp"
+        android:width="20dp"/>
+    <solid android:color="@color/white" /> <!-- Red color for the thumb -->
+    <corners android:radius="50dp" /> <!-- Optional rounded corners -->
+</shape>

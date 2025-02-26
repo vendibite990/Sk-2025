@@ -1,14 +1,10 @@
 package com.example.MD;
 
-import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
-
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -18,7 +14,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
-import android.provider.Settings;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.view.Window;
@@ -31,18 +27,21 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
-//import com.macroyau.blue2serial.BluetoothDeviceListDialog;
-//import com.macroyau.blue2serial.BluetoothSerial;
-//import com.macroyau.blue2serial.BluetoothSerialListener;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
-import java.util.ArrayList;
-import java.util.Set;
-
-import static com.example.MD.Admin.i;
-import static com.example.MD.HandleServer.PREFS_NAME;
-import static com.example.MD.HandleServer.WIFI_CALLED_KEY;
-import static com.google.zxing.integration.android.IntentIntegrator.REQUEST_CODE;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 //import static com.example.MD.TerminalActivity.bluetoothSerial;
 
 public class MainActivity extends AppCompatActivity  {
@@ -54,6 +53,8 @@ public class MainActivity extends AppCompatActivity  {
     String progress;
     Dialog dialogpick,dialogerror,dialogover;
     int cnt1=0;
+    private RelativeLayout mainl;
+    ImageView  wifiimg;
 
     ImageView Clean;
     ImageView logo;
@@ -63,17 +64,19 @@ public class MainActivity extends AppCompatActivity  {
     String wifipassword,wifiname;
     private boolean crlf = false;
     Dialog dialogstock;
+    SharedPreferences sharedPreferences;
     Context context;
     TextView parameters,cowsnf,cowdensity,cowprotein,cowfat,buffalosnf,buffalodensity,buffaloprotein,buffalofat;
     // A static or instance variable to check if the code has already run
     private boolean isRunFirst = true;
 
    int cnt2=0;
+   private int i = 0;
 
     public static int t = 0;
 
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1;
-    private HandleServer handleServer;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,12 +91,7 @@ public class MainActivity extends AppCompatActivity  {
         wifiname = sharedPreferences.getString("wifin","");
         wifipassword = sharedPreferences.getString("wifip","");
         String val = sharedPreferences.getString("valuee","");
-
-        Log.d("wifi","this is wifi "+ wifiname+wifipassword);
-        // Initialize HandleServer with context
-        handleServer = new HandleServer(this);
-        handleServer.turnonwifi(wifiname,wifipassword);
-
+        isUrlReady();
 
         context=this;
 
@@ -104,10 +102,10 @@ public class MainActivity extends AppCompatActivity  {
         blink = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.anim_blink);
         ordernow = findViewById(R.id.order_now);
         freemode = findViewById(R.id.freemode);
+
+        mainl=findViewById(R.id.mainl);
+        wifiimg =findViewById(R.id.wifi);
         logo = findViewById(R.id.logomain);
-
-
-
 
         if (val.equals("free")) {
             freemode.setVisibility(View.VISIBLE);
@@ -152,7 +150,10 @@ public class MainActivity extends AppCompatActivity  {
                 }
             }
         });
+
     }
+
+    
 //-------------------------------------------------------------------
 private void checkAndRequestPermissions() {
     // Check if ACCESS_FINE_LOCATION is granted
@@ -256,6 +257,146 @@ private void checkAndRequestPermissions() {
             dialogerror.show();
         }
     }
+    public void isUrlReady() {
+        Log.d("isUrlReady", "Checking if URL is ready...");
+
+        // ExecutorService for the background task
+        ExecutorService executorService = Executors.newSingleThreadExecutor();
+
+        // Method to retry the check
+        Runnable retryCheck = new Runnable() {
+            @Override
+            public void run() {
+                executorService.execute(() -> {
+                    boolean isB11Ready = false;
+                    boolean isB3Ready = false;
+                    boolean isServerUnavailable = false;
+
+                    try {
+                        // Log the URL being checked
+                        URL url = new URL("http://10.42.0.1:5000");
+                        Log.d("isUrlReady", "Connecting to URL: " + url.toString());
+
+                        HttpURLConnection urlConnection = (HttpURLConnection) url.openConnection();
+                        urlConnection.setRequestMethod("GET");
+                        urlConnection.setConnectTimeout(5000);
+                        urlConnection.setReadTimeout(5000);
+
+                        int responseCode = urlConnection.getResponseCode();
+                        Log.d("isUrlReady", "Response Code: " + responseCode);
+
+                        if (responseCode == HttpURLConnection.HTTP_OK) {
+                            // Server responded OK
+                            InputStream inputStream = urlConnection.getInputStream();
+                            BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
+                            StringBuilder response = new StringBuilder();
+                            String line;
+                            while ((line = reader.readLine()) != null) {
+                                response.append(line);
+                            }
+                            String serverResponse = response.toString();
+                            Log.d("isUrlReady", "Server Response: " + serverResponse);
+
+                            if (serverResponse.contains("B11")) {
+                                isB11Ready = true;
+                            } else if (serverResponse.contains("B3")) {
+                                isB3Ready = true;
+                            }
+                        } else {
+                            isServerUnavailable = true;
+                        }
+                    } catch (IOException e) {
+                        Log.e("isUrlReady", "Error connecting to server: " + e.getMessage());
+                        isServerUnavailable = true;
+                    }
+
+                    final boolean finalIsB11Ready = isB11Ready;
+                    final boolean finalIsB3Ready = isB3Ready;
+                    final boolean finalIsServerUnavailable = isServerUnavailable;
+
+                    // Update the UI on the main thread
+                    runOnUiThread(() -> {
+                        SharedPreferences sharedPreferences = getSharedPreferences("p006", MODE_PRIVATE);
+                        String val = sharedPreferences.getString("valuee", "");
+
+                        if (finalIsB11Ready) {
+                            Log.d("isUrlReady", "B11 detected: Showing buttons and Connect popup");
+                            wifiimg.setVisibility(View.GONE);
+
+                            if ("free".equals(val)) {
+                                freemode.setVisibility(View.VISIBLE);
+                                freemode.setAnimation(blink);
+                                ordernow.setVisibility(View.GONE);
+                            } else if ("paid".equals(val)) {
+                                freemode.setVisibility(View.GONE);
+                                freemode.clearAnimation();
+                                ordernow.setVisibility(View.VISIBLE);
+                                ordernow.setAnimation(blink);
+                            }
+                        } else if (finalIsB3Ready) {
+                            Log.d("isUrlReady", "B3 detected: Retrying in 30 seconds...");
+                            wifiimg.setVisibility(View.VISIBLE);
+                            freemode.setVisibility(View.INVISIBLE);
+                            freemode.clearAnimation();
+                            ordernow.setVisibility(View.INVISIBLE);
+                            ordernow.clearAnimation();
+
+                            // Retry after 30 seconds
+                            new Handler(Looper.getMainLooper()).postDelayed(this, 30000);
+                        } else if (finalIsServerUnavailable) {
+                            Log.d("isUrlReady", "Server unavailable: Retrying in 30 seconds...");
+                            wifiimg.setVisibility(View.VISIBLE);
+                            freemode.setVisibility(View.INVISIBLE);
+                            freemode.clearAnimation();
+                            ordernow.setVisibility(View.INVISIBLE);
+                            ordernow.clearAnimation();
+
+                            // Retry after 30 seconds
+                            new Handler(Looper.getMainLooper()).postDelayed(this, 30000);
+                        }
+                    });
+                });
+            }
+        };
+
+        // Start the first check
+        retryCheck.run();
+    }
+
+
+    // BroadcastReceiver to listen for the connection success (B2)
+    private BroadcastReceiver connectionReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            // If the connection was successful (B2), dismiss the "No Internet" dialog
+           // showNoInternetDialog.dismiss();
+
+            // Save the connection status in SharedPreferences
+            saveConnectionStatus(true); // Pass true because the "B2" response means success
+            SharedPreferences sharedPreferences = getSharedPreferences("p006", MODE_PRIVATE);
+            String val = sharedPreferences.getString("valuee", "");
+            wifiimg.setVisibility(View.GONE);
+            if ("free".equals(val)) {
+                freemode.setVisibility(View.VISIBLE);
+                freemode.setAnimation(blink);
+                ordernow.setVisibility(View.GONE);
+            } else if ("paid".equals(val)) {
+                freemode.setVisibility(View.GONE);
+                freemode.clearAnimation();
+                ordernow.setVisibility(View.VISIBLE);
+                ordernow.setAnimation(blink);
+            }
+        }
+    };
+
+
+
+    // Method to save connection status (B2) in SharedPreferences
+    public void saveConnectionStatus(boolean isB2Received) {
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putBoolean("connection_successful", isB2Received);
+        editor.apply();
+    }
 
     @SuppressLint("SuspiciousIndentation")
     private void stockrefiled() {
@@ -288,15 +429,7 @@ private void checkAndRequestPermissions() {
 
 
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        // Reset the Wi-Fi called flag
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putBoolean(WIFI_CALLED_KEY, false);
-        editor.apply();
-    }
+
 
 
 }

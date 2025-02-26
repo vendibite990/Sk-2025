@@ -79,6 +79,7 @@ import android.net.wifi.WifiManager;
 
 
 
+
 public class Payment<PaymentActivity> extends AppCompatActivity implements Animation.AnimationListener {
 
 

@@ -26,7 +26,7 @@ public class Passcode extends AppCompatActivity {
 
         // Set the passcode length and local passcode
         passcodeView.setPasscodeLength(4)
-                .setLocalPasscode("1234") // Set your local passcode here
+                .setLocalPasscode("1234" ) // Set your local passcode here
                 .setListener(new PasscodeView.PasscodeViewListener() {
                     @Override
                     public void onFail() {

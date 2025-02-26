@@ -1,0 +1,6 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+   <size android:width="20dp"
+       />
+    <solid android:color="@color/Gray" /> <!-- Light gray color for the track -->
+    <corners android:radius="20dp" />
+</shape>

@@ -14,7 +14,7 @@
         android:layout_width="500dp"
         android:layout_height="match_parent"
         android:layout_gravity="center"
-        android:background="@drawable/terminalbg"
+        android:background="@drawable/greensvm"
         android:orientation="vertical">
 
         <!--<ImageView
@@ -26,9 +26,9 @@
         <ImageView
             android:id="@+id/logo"
             android:layout_width="170dp"
-            android:layout_height="100dp"
+            android:layout_height="150dp"
             android:layout_centerHorizontal="true"
-            android:background="@drawable/vendibite_gif" />
+            android:background="@drawable/mglogo" />
 
 
         <TextView

@@ -1,45 +1,56 @@
 package com.example.MD;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 public class Orderitem {
-    String Itemname,ItemPrice,ItemId;
-    Integer Itemquantity;
 
-    public Orderitem(String itemname, String itemPrice, String itemId, int itemquantity) {
-        Itemname = itemname;
-        ItemPrice = itemPrice;
-        ItemId = itemId;
-        Itemquantity = itemquantity;
-    }
+        private String itemName;
+        private double price;
+        private int quantity;
 
-    public String getItemname() {
-        return Itemname;
-    }
+        // Constructor
+        public Orderitem(String itemName, double price, int quantity) {
+            this.itemName = itemName;
+            this.price = price;
+            this.quantity = quantity;
+        }
 
-    public void setItemname(String itemname) {
-        Itemname = itemname;
-    }
+        // Getters and Setters
+        public String getItemName() {
+            return itemName;
+        }
 
-    public String getItemPrice() {
-        return ItemPrice;
-    }
+        public void setItemName(String itemName) {
+            this.itemName = itemName;
+        }
 
-    public void setItemPrice(String itemPrice) {
-        ItemPrice = itemPrice;
-    }
+        public double getPrice() {
+            return price;
+        }
 
-    public String getItemId() {
-        return ItemId;
-    }
+        public void setPrice(double price) {
+            this.price = price;
+        }
 
-    public void setItemId(String itemId) {
-        ItemId = itemId;
-    }
+        public int getQuantity() {
+            return quantity;
+        }
 
-    public Integer getItemquantity() {
-        return Itemquantity;
-    }
+        public void setQuantity(int quantity) {
+            this.quantity = quantity;
+        }
 
-    public void setItemquantity(Integer itemquantity) {
-        Itemquantity = itemquantity;
+        // Convert object to JSON string (for sending to API)
+        public String toJson() {
+            JSONObject jsonObject = new JSONObject();
+            try {
+                jsonObject.put("item_name", itemName);
+                jsonObject.put("price", price);
+                jsonObject.put("quantity", quantity);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+            return jsonObject.toString();
+        }
     }
-}
