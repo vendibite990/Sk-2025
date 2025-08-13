@@ -3,20 +3,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingRight="20dp"
-    android:paddingLeft="20dp"
-    android:background="@drawable/greensvm"
+    android:paddingRight="0dp"
+    android:paddingLeft="0dp"
+
     tools:context=".TerminalActivity">
 
+    <ImageView
+        android:id="@+id/terminalgif1"
+        android:layout_width="900dp"
+        android:layout_height="1300dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/tbg" />
 
     <ImageView
         android:id="@+id/terminallogo"
-        android:layout_width="300dp"
-        android:layout_height="200dp"
+        android:layout_width="400dp"
+        android:layout_height="300dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="50dp"
         android:layout_marginRight="20dp"
-        app:srcCompat="@drawable/mglogo" />
+        app:srcCompat="@drawable/sk003logo" />
 
     <RelativeLayout
         android:id="@+id/send"
@@ -53,8 +59,11 @@
         android:layout_width="500dp"
         android:layout_height="wrap_content"
         android:layout_below="@id/terminallogo"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_marginStart="129dp"
+        android:layout_marginLeft="129dp"
+        android:layout_marginTop="265dp"
         android:orientation="vertical"
         android:visibility="visible">
 
@@ -62,11 +71,11 @@
         <TextView
             android:id="@+id/pleasewait"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="64dp"
             android:layout_gravity="center_horizontal"
             android:fontFamily="@font/amaranth"
             android:text="Please Wait"
-            android:textColor="#0179C7"
+            android:textColor="@color/white"
             android:textSize="40dp" />
 
         <TextView
@@ -77,9 +86,8 @@
             android:layout_marginTop="5dp"
             android:fontFamily="@font/amaranth"
             android:text="Your order is Processing"
-            android:textColor="#0179C7"
+            android:textColor="@color/white"
             android:textSize="40dp" />
-
 
 
         <!--<ProgressBar
@@ -99,9 +107,9 @@
             android:layout_width="250dp"
             android:layout_height="250dp"
             android:layout_gravity="center"
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="10dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/loadingwheel" />
+            android:src="@drawable/loadingbargif" />
 
         <ScrollView
             android:id="@+id/terminal"

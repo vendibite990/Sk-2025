@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.example.MD">
+    package="com.example.SK">
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
@@ -19,7 +19,7 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/mglogo"
+        android:icon="@drawable/sklogo"
         android:label="@string/app_name"
         tools:replace="android:label"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -32,28 +32,28 @@
 
         <activity
 
-            android:name="com.example.MD.Payment"
+            android:name="com.example.SK.Payment"
             android:configChanges="orientation"
             android:screenOrientation="landscape" />
         <activity
-            android:name="com.example.MD.Admin"
+            android:name="com.example.SK.Admin"
             android:configChanges="orientation"
             android:screenOrientation="landscape" />
 
         <activity
-            android:name="com.example.MD.Passcode"
+            android:name="com.example.SK.Passcode"
             android:configChanges="orientation"
             android:screenOrientation="landscape" />
         <activity
-            android:name="com.example.MD.Controls"
+            android:name="com.example.SK.Controls"
             android:configChanges="orientation"
             android:screenOrientation="landscape"/>
 
         <activity
-            android:name="com.example.MD.TerminalActivity"
+            android:name="com.example.SK.TerminalActivity"
             android:configChanges="orientation" />
         <activity
-            android:name="com.example.MD.MainActivity"
+            android:name="com.example.SK.MainActivity"
             android:configChanges="orientation"
             android:screenOrientation="landscape">
             <meta-data

@@ -4,48 +4,48 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/greensvm"
+    android:background="@drawable/sk3"
     android:id="@+id/mainl"
     tools:context=".MainActivity">
 
+
     <ImageView
         android:id="@+id/logomain"
-        android:layout_width="313dp"
-        android:layout_height="210dp"
+        android:layout_width="203dp"
+        android:layout_height="150dp"
+        android:layout_alignParentEnd="true"
         android:layout_alignParentRight="true"
-        android:layout_marginTop="5dp"
-        android:layout_marginRight="1023dp"
-        app:srcCompat="@drawable/mglogo" />
-
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="570dp"
+        android:layout_marginRight="293dp"
+        app:srcCompat="@drawable/sk3logo" />
 
     <ImageView
-        android:id="@+id/main12"
-        android:layout_width="900dp"
-        android:layout_height="700dp"
-        android:layout_alignParentRight="true"
-        android:layout_marginTop="60dp"
-        android:layout_marginRight="90dp"
-        app:srcCompat="@drawable/main_finalbg" />
+        android:id="@+id/sklogo"
+        android:layout_width="280dp"
+        android:layout_height="160dp"
+        android:layout_marginLeft="90dp"
+        android:layout_marginTop="500dp"
+
+        app:srcCompat="@drawable/sk3logo" />
+
     <ImageView
         android:id="@+id/wifi"
         android:layout_width="495dp"
         android:layout_height="450dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="240dp"
-        android:layout_marginRight="6dp"
+        android:layout_marginTop="390dp"
+        android:layout_marginRight="-16dp"
         android:visibility="gone"
         android:background="@drawable/wifi" />
 
 
     <Button
         android:id="@+id/order_now"
-        android:layout_width="232dp"
-        android:layout_height="137dp"
-        android:layout_alignParentRight="true"
+        android:layout_width="214dp"
+        android:layout_height="100dp"
         android:layout_alignParentBottom="true"
-        android:layout_gravity="center"
-        android:layout_marginLeft="150dp"
-        android:layout_marginRight="50dp"
+        android:layout_alignParentRight="true"
         android:layout_marginBottom="15dp"
         android:background="@drawable/order_btn"
         android:visibility="visible" />
@@ -53,15 +53,12 @@
 
     <Button
         android:id="@+id/freemode"
-        android:layout_width="242dp"
-        android:layout_height="147dp"
-        android:layout_alignParentRight="true"
+        android:layout_width="224dp"
+        android:layout_height="100dp"
         android:layout_alignParentBottom="true"
-        android:layout_gravity="center"
-        android:layout_marginLeft="550dp"
-        android:layout_marginRight="40dp"
+        android:layout_alignParentRight="true"
         android:layout_marginBottom="15dp"
-        android:background="@drawable/freeorder1"
+        android:background="@drawable/freeorder"
         android:visibility="visible" />
 
     <TextView
@@ -128,7 +125,6 @@
         android:layout_marginLeft="227dp"
         android:layout_marginRight="-175dp"
         android:visibility="gone"
-
         android:layout_marginTop="-48dp"
         android:textSize="10sp"
         android:background="@color/colorAccent"
@@ -168,126 +164,28 @@
         android:id="@+id/divider"
         android:layout_width="match_parent"
         android:layout_height="5dp"
-        android:layout_above="@id/main_linear2"
+
         />
 
-    <LinearLayout
-        android:id="@+id/main_linear2"
-        android:layout_width="match_parent"
-        android:layout_height="380dp"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentRight="true"
-        android:layout_alignParentBottom="true"
-        android:layout_marginEnd="0dp"
-        android:layout_marginRight="0dp"
-        android:layout_marginBottom="5dp"
-
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:id="@+id/box"
-            android:layout_width="550dp"
-            android:layout_height="850dp"
-            android:layout_gravity="center"
-            android:layout_marginStart="20dp"
-            android:layout_marginLeft="20dp"
-            android:layout_marginTop="329dp"
-            android:orientation="vertical"
-            android:padding="6dp">
-
-            <TextView
-                android:id="@+id/textView0"
-                android:layout_width="300dp"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="5dp"
-                android:fontFamily="sans-serif-condensed"
-                android:gravity="center|start"
-                android:paddingLeft="40dp"
-                android:text="Steps to order"
-
-                android:textColor="@color/black"
-                android:textSize="36sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/textView11"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-condensed"
-                android:gravity="center|start"
-                android:paddingLeft="50dp"
-                android:text="1. Select Menu"
-                android:textColor="@color/black"
-                android:textSize="35sp" />
 
 
-            <ImageView
-                android:id="@+id/ar1"
-                android:layout_width="200dp"
-                android:layout_height="30dp"
-                android:layout_marginLeft="70dp"
-                android:layout_marginRight="2113dp"
-                app:srcCompat="@drawable/arrow" />
-
-            <TextView
-                android:id="@+id/textView22"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-
-                android:fontFamily="sans-serif-condensed"
-                android:gravity="center|start"
-                android:paddingLeft="150dp"
-                android:text="2. Scan QR"
-                android:textColor="@color/black"
-                android:textSize="35sp" />
-
-            <ImageView
-                android:id="@+id/ar2"
-                android:layout_width="200dp"
-                android:layout_height="30dp"
-
-                android:layout_alignParentRight="true"
-                android:layout_marginLeft="150dp"
-                android:layout_marginRight="1013dp"
-                app:srcCompat="@drawable/arrow" />
 
 
-            <TextView
-                android:id="@+id/textView33"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:layout_marginBottom="10dp"
-                android:fontFamily="sans-serif-condensed"
-                android:gravity="center|start"
-                android:paddingLeft="200dp"
-                android:text="3. Enjoy Your Food"
-                android:textColor="@color/black"
-                android:textSize="35sp" />
-        </LinearLayout>
 
-        <ImageView
-            android:id="@+id/menupic1"
-            android:layout_width="2000dp"
-            android:layout_height="1000dp"
-            android:layout_marginTop="150dp"
-            android:layout_marginRight="341dp"
-            app:srcCompat="@drawable/svm_mainscreen" />
-    </LinearLayout>
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="170dp"
+            android:fontFamily="@font/atomicage_regular"
+            android:text="Power. Protein.
+             Perfection."
+            android:textColor="@color/white"
+            android:textSize="45sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="500dp"
-        android:layout_height="100dp"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentTop="true"
-        android:layout_marginStart="468dp"
-        android:layout_marginLeft="468dp"
-        android:layout_marginTop="92dp"
-        android:textColor="@color/black"
-        android:fontFamily="@font/averia_serif_libre_bold_italic"
-        android:text="All Time Snacks"
-        android:textSize="60dp" />
+
 </RelativeLayout>
+

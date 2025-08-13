@@ -1,3 +1,3 @@
 include ':library'
 include ':app'
-rootProject.name = "svm_foodimatic"
+rootProject.name = "SK-002"
